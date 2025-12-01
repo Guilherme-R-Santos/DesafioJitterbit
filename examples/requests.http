@@ -1,0 +1,76 @@
+### Arquivo de exemplos de requisições HTTP
+### Pode ser usado com extensões como REST Client do VS Code
+
+@baseUrl = http://localhost:3000
+@token = seu-token-aqui
+
+### 1. Health Check
+GET {{baseUrl}}/health
+
+### 2. Login (Obter Token JWT)
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "username": "teste",
+  "password": "teste"
+}
+
+### 3. Criar Pedido
+POST {{baseUrl}}/order
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "numeroPedido": "v10089015vdb-01",
+  "valorTotal": 10000,
+  "dataCriacao": "2023-07-19T12:24:11.5299601+00:00",
+  "items": [
+    {
+      "idItem": "2434",
+      "quantidadeItem": 1,
+      "valorItem": 1000
+    },
+    {
+      "idItem": "2435",
+      "quantidadeItem": 2,
+      "valorItem": 2000
+    }
+  ]
+}
+
+### 4. Obter Pedido por ID
+GET {{baseUrl}}/order/v10089015vdb-01
+Authorization: Bearer {{token}}
+
+### 5. Listar Todos os Pedidos
+GET {{baseUrl}}/orders/list
+Authorization: Bearer {{token}}
+
+### 6. Atualizar Pedido
+PUT {{baseUrl}}/order/v10089015vdb-01
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "numeroPedido": "v10089015vdb-01",
+  "valorTotal": 15000,
+  "dataCriacao": "2023-07-19T12:24:11.5299601+00:00",
+  "items": [
+    {
+      "idItem": "2434",
+      "quantidadeItem": 2,
+      "valorItem": 1500
+    },
+    {
+      "idItem": "2436",
+      "quantidadeItem": 1,
+      "valorItem": 5000
+    }
+  ]
+}
+
+### 7. Deletar Pedido
+DELETE {{baseUrl}}/order/v10089015vdb-01
+Authorization: Bearer {{token}}
+
